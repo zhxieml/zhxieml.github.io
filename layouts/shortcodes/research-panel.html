@@ -1,0 +1,7 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $panel := .Page.Resources.Get $src -}}
+{{- if or (not $panel) (ne (lower (path.Ext $src)) ".html") -}}
+  {{- errorf "research-panel: expected an HTML file %q in the page bundle at %s" $src .Position -}}
+{{- else -}}
+  {{- $panel.Content | safeHTML -}}
+{{- end -}}

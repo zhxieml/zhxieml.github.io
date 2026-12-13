@@ -21,8 +21,17 @@
   {{ end }}
   {{ if .Param "math" }}{{ partial "math.html" . }}{{ end }}
   {{ if not .Site.IsServer }}{{ template "_internal/google_analytics.html" . }}{{ end }}
+  {{ with .Params.article_css }}
+    {{ $source := $.Resources.Get . }}
+    {{ if and $source (eq $source.MediaType.Type "text/css") }}
+      {{ $asset := $source | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}">
+    {{ else }}
+      {{ errorf "article_css: expected a CSS file %q in the page bundle for %s" . $.File.Path }}
+    {{ end }}
+  {{ end }}
 </head>
-<body>
+<body{{ with .Params.article_class }} class="{{ . }}"{{ end }}>
   <a class="skip-link" href="#article-content">Skip to article</a>
   <div class="article-shell">
     <nav class="article-nav" aria-label="Main navigation">
@@ -58,6 +67,15 @@
   {{ if .HasShortcode "research-interactive" }}
     {{ $figJS := resources.Get "js/research-interactive.js" | minify | fingerprint }}
     <script src="{{ $figJS.RelPermalink }}" integrity="{{ $figJS.Data.Integrity }}" defer></script>
+  {{ end }}
+  {{ with .Params.article_js }}
+    {{ $source := $.Resources.Get . }}
+    {{ if and $source (in (slice "text/javascript" "application/javascript") $source.MediaType.Type) }}
+      {{ $asset := $source | minify | fingerprint }}
+      <script src="{{ $asset.RelPermalink }}" integrity="{{ $asset.Data.Integrity }}" defer></script>
+    {{ else }}
+      {{ errorf "article_js: expected a JavaScript file %q in the page bundle for %s" . $.File.Path }}
+    {{ end }}
   {{ end }}
 </body>
 </html>

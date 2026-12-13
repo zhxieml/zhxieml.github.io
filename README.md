@@ -82,6 +82,46 @@ plain_images: ["example.png"]
 This affects presentation only and leaves the image file unchanged. Keep plots,
 photos and diagrams that use color out of this list.
 
+### Optional assets for a research post
+
+For a custom calculator or diagram, put its files next to the post's
+`index.md`. All paths below are relative to that page bundle. No layout
+edits or explicit `slug` are needed. Each of the three `article_*` fields
+is optional.
+
+```yaml
+layout: research
+article_class: demo-article
+article_css: charts.css
+article_js: charts.js
+```
+
+Hugo adds the class to the body and loads the minified, fingerprinted assets
+only on that article. Use the class to scope custom styles to the charts.
+Leave typography, navigation and captions to the research layout. For a
+standard figure, use `research-figure` or `research-interactive`.
+
+In the Markdown body, embed a trusted HTML fragment and link a companion
+file with the following shortcodes.
+
+```text
+{{< research-panel src="charts/comparison.html" >}}
+
+{{< research-resource-link src="data/results.csv" label="Download results" >}}
+```
+
+Keep prose in Markdown. Only reviewed HTML belongs in a panel, which is
+inserted as trusted markup without enabling raw HTML globally. Give numeric
+charts a default SVG or table for readers without JavaScript. Use
+`research-resource-link` for files such as CSV, PDF, code or standalone HTML.
+If omitted, the label defaults to the filename. Separate posts can use the
+same filenames. Check the rendered links and downloads with `hugo server -D`.
+
+When changing these templates, run `python3 scripts/check-research-bundles.py`.
+It builds a temporary site with independent posts under a base path, checks
+that their resources stay separate, and checks that a missing asset fails
+the build. The test needs only Hugo and the Python standard library.
+
 ## Migrated blog figures
 
 The three original posts use 26 interactive figure components, configured in

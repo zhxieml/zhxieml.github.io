@@ -1,0 +1,19 @@
+{{- $src := .Get "src" | default "" -}}
+{{- $resource := .Page.Resources.Get $src -}}
+{{- if not $resource -}}
+  {{- errorf "research-resource-link: missing resource %q in %s" $src .Position -}}
+{{- else -}}
+  {{- $href := $resource.RelPermalink -}}
+  {{- if and (not $href) (eq (lower (path.Ext $src)) ".html") -}}
+    {{- /* Hugo treats bundled HTML as headless content. Publish linked HTML
+           next to the article, letting Hugo add the site's base path once. */ -}}
+    {{- $dir := strings.TrimPrefix .Page.Site.BaseURL .Page.Permalink | strings.TrimSuffix ".html" -}}
+    {{- $document := resources.FromString (path.Join $dir $src) $resource.Content -}}
+    {{- $href = $document.RelPermalink -}}
+  {{- end -}}
+  {{- if not $href -}}
+    {{- errorf "research-resource-link: resource %q has no public URL at %s" $src .Position -}}
+  {{- else -}}
+    <a href="{{ $href }}">{{ .Get "label" | default (path.Base $src) }}</a>
+  {{- end -}}
+{{- end -}}
