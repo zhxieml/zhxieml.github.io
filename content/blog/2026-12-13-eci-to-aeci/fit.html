@@ -1,0 +1,22 @@
+<figure class="research-figure plot" id="fit">
+  <header>What can five models tell us?</header>
+  <div class="options live" role="group" aria-label="Load a score matrix" id="presets">
+    <button type="button" data-case="base" aria-pressed="true">Baseline</button>
+    <button type="button" data-case="lows" aria-pressed="false">Early lows</button>
+    <button type="button" data-case="weak" aria-pressed="false">Weak overlap</button>
+    <button type="button" data-case="split" aria-pressed="false">Disconnected</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p class="hint live" id="edit-help">Enter scores from 0 to 100. Clear a cell for a missing test. The smaller numbers show predictions, including for missing cells.</p>
+  <noscript><p class="hint">The default table shows observations above predictions. Turn on JavaScript to edit scores, or run the Python example below.</p></noscript>
+  <div class="fit-table">
+    <table id="matrix" aria-label="Fictional benchmark scores in percent"><thead><tr><th>Model</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>Fit θ</th></tr></thead><tbody><tr><th scope="row">M1</th><td>62<small>63%</small></td><td>34<small>34%</small></td><td>14<small>14%</small></td><td>–<small>9%</small></td><td>–<small>3%</small></td><td>–<small>1%</small></td><td>119.9</td></tr><tr><th scope="row">M2</th><td>84<small>82%</small></td><td>56<small>57%</small></td><td>28<small>29%</small></td><td>–<small>18%</small></td><td>8<small>8%</small></td><td>–<small>3%</small></td><td>130.0</td></tr><tr><th scope="row">M3</th><td>95<small>92%</small></td><td>78<small>77%</small></td><td>50<small>51%</small></td><td>34<small>35%</small></td><td>18<small>19%</small></td><td>6<small>7%</small></td><td>139.9</td></tr><tr><th scope="row">M4</th><td>–<small>97%</small></td><td>91<small>89%</small></td><td>74<small>72%</small></td><td>56<small>56%</small></td><td>37<small>38%</small></td><td>14<small>16%</small></td><td>150.0</td></tr><tr><th scope="row">M5</th><td>–<small>100%</small></td><td>–<small>99%</small></td><td>98<small>97%</small></td><td>96<small>94%</small></td><td>92<small>90%</small></td><td>78<small>77%</small></td><td>178.6</td></tr></tbody><tfoot><tr><th>Fit b</th><td>114</td><td>127</td><td>140</td><td>147</td><td>155</td><td>167</td><td></td></tr></tfoot></table>
+  </div>
+  <div class="readings" id="stats"><span>Observed <b id="count">22 / 30</b></span>
+<span>RMSE <b id="rmse">1.28 pp</b></span>
+<span>M1 → M3 <b id="early">+20.0</b></span>
+<span>M3 → M5 <b id="late">+38.7</b></span>
+<span>Ratio <b id="ratio">1.93×</b></span></div>
+  <div id="fit-message" role="status">Eight of 30 cells are blank. Compare M5 with the Early lows fit.</div>
+  <figcaption><span class="figure-number">Figure 5.</span> The anchors are M2 and M4. The ratio compares the last two model steps combined with the first two. The table illustrates the behavior of a regularized fit on invented scores. It cannot reproduce Anthropic’s data.</figcaption>
+</figure>

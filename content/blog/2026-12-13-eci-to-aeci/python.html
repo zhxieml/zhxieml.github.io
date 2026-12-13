@@ -1,0 +1,22 @@
+<details class="implementation">
+  <summary>Run both estimators with Epoch’s Python package</summary>
+  <p>After <a href="https://github.com/epoch-research/eci-public#installation">installing Epoch’s package</a>, run the following in a Python script. The loader downloads the public scores. Sampling the posterior requires substantially more compute than the five-model demo.</p>
+  <pre><code>from eci import (
+    fit_bayesian_eci,
+    fit_eci_model,
+    prepare_benchmark_data,
+)
+
+if __name__ == "__main__":
+    scores = prepare_benchmark_data()
+    bayes, _, _ = fit_bayesian_eci(scores)
+    least_squares, _, _ = fit_eci_model(
+        scores, bootstrap_samples=1000
+    )
+    comparison = bayes[["Model", "eci"]].merge(
+        least_squares[["Model", "eci"]],
+        on="Model", suffixes=("_bayes", "_ls")
+    )
+    print(comparison.head())</code></pre>
+  <p>The Bayesian fit uses a Beta likelihood. For a predicted mean p and midpoint standard deviation σ between 0 and 0.5, the concentration is κ = 1 / (4σ²) − 1. The two shape parameters are pκ and (1 − p)κ. The package applies the reporting scale to every draw or bootstrap refit.</p>
+</details>

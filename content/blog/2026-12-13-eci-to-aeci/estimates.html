@@ -1,0 +1,17 @@
+<figure class="research-figure plot" id="estimates">
+  <header>How much faster under each assumption?</header>
+  <div class="ratios">
+    <div class="axis"><span>Specification</span><span class="ticks"><i>1×</i><i>2×</i><i>4×</i><i>8×</i><i>16×</i></span><span>Ratio</span><span>95% CI</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=8">Main estimate</a><span class="track" aria-hidden="true" style="--dot:27.942%"><i style="left:19.977%;right:calc(100% - 35.421%)"></i></span><b>2.17×</b><span>1.74–2.67</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=41">Include early computer use</a><span class="track" aria-hidden="true" style="--dot:20.797%"><i style="left:11.090%;right:calc(100% - 30.817%)"></i></span><b>1.78×</b><span>1.36–2.35</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=36">Public dates¹</a><span class="track" aria-hidden="true" style="--dot:23.150%"></span><b>1.9×</b><span>—</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=38">Allow teams²</a><span class="track" aria-hidden="true" style="--dot:29.726%"><i style="left:20.999%;right:calc(100% - 95.184%)"></i></span><b>2.28×</b><span>1.79–~14</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=39">Log-log</a><span class="track" aria-hidden="true" style="--dot:50.000%"></span><b>4.0×</b><span>—</span></div>
+    <div><a href="https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf#page=39">Complementary log-log</a><span class="track" aria-hidden="true" style="--dot:3.438%"></span><b>1.1×</b><span>—</span></div>
+  </div>
+  <figcaption>Reported slope ratios on a logarithmic scale. Equal distances represent equal multiples. A dash means the cited comparison gives no interval. Each label links to its source page.</figcaption>
+  <details><summary>Which models and teams are included?</summary>
+    <p>¹ The public-date comparison uses released models at their public dates, plus Model 2. The main estimate uses internal dates, including early snapshots of Mythos Preview and Model 2. Opus 5, Mythos 5.1 and Model 5 appear as open circles in the main plot.</p>
+    <p>² The team comparison takes the better of a single agent and ten copies working together. Teams ran on only 5–17 benchmarks. For Opus 4.6 and later models the team advantage was roughly three to seven points, but the slope estimate is imprecise. The upper confidence limit is about 14×. The experiment also changes how much computation is available at test time.</p>
+  </details>
+</figure>
